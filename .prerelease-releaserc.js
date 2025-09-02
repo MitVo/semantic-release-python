@@ -29,6 +29,7 @@ module.exports = {
             ':hammer:',
             ':white_check_mark:',
             ':right_arrow_curving_left:',
+            ''
           ]
         },
         releaseNotes: {
