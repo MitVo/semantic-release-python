@@ -74,4 +74,12 @@
 - {{> commitTemplate}}
 {{/each}}
 {{/if}}
+
+{{#if other}}
+## 📄 Other Commits
+{{#each other}}
+- {{> commitTemplate}}
+{{/each}}
+{{/if}}
+
 {{/with}}
