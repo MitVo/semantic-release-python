@@ -17,43 +17,8 @@ module.exports = {
     }
   ],
   plugins: [
-    [
-      'semantic-release-gitmoji', {
-        releaseRules: {
-          major: [':boom:'],
-          minor: [':sparkles:'],
-          patch: [
-            ':bug:',
-            ':zap:',
-            ':ambulance:',
-            ':lock:',
-            ':hammer:',
-            ':white_check_mark:',
-            ':right_arrow_curving_left:',
-          ]
-        },
-        releaseNotes: {
-          template,
-          partials: {
-            commitTemplate
-          },
-          helpers: {
-            formatDate: function(date){
-              if(!date) date = new Date();
-              return dateFormat(date, 'yyy-mm-dd HH:MM:ss');
-            },
-            split: function(string){
-              return string.trim().split('\n');
-            },
-            formatDateCol: function(date) {
-              if(!date) date = new Date();
-              let formattedDate = date.toLocaleString('en-US', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).split(/\/|,|:| /);
-              return `${formattedDate[2]}-${formattedDate[0]}-${formattedDate[1]} ${formattedDate[3]}:${formattedDate[4]}:${formattedDate[5]}`;
-            }
-          }
-        }
-      }
-    ],
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
     [
       "@semantic-release/exec",
       {
